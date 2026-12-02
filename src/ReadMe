@@ -1,0 +1,35 @@
+### How to Use It
+
+* **Deploy using `config.json`**:
+  ```bash
+  # Review the Terraform plan
+  python deploy.py --action plan
+
+  # Apply the reviewed plan
+  python deploy.py --action apply
+  ```
+
+* **Resume a failed run**:
+  ```bash
+  python test.py --size-mb 10 --run-id my-batch-001
+  ```
+  Re-run the same command with the same run ID and input size within three days.
+  Completed chunks are skipped when their S3 output still exists; unfinished
+  chunks are processed again. Failed chunks are sent to the DLQ and fail the
+  Step Functions execution rather than producing a success-shaped partial result.
+
+  DynamoDB stores chunk checkpoints. Input and chunk objects expire after three
+  days, so resuming after that retention window is not supported.
+
+* **Run end-to-end tests**:
+  ```bash
+  # Small
+  python test.py --size-mb 10
+
+  # Medium
+  python test.py --size-mb 500
+
+  # Large
+  python test.py --size-mb 8192
+  ```
+

@@ -1,0 +1,24 @@
+{
+  "project_name": "usda-pfs-escoap-batch-etl",
+  "environment": "dev",
+  "aws_region": "us-east-1",
+  "schedule_expression": "cron(0 3 * * ? *)",
+  "max_concurrency": 150,
+  "default_mock_size_mb": 100,
+  "names": {
+    "iam_role_prefix": "usda-pfs-escoap-iam-dev-",
+    "s3_bucket_prefix": "usda-pfs-escoap-batch-etl-dev-data-",
+    "state_machine": "usda-pfs-escoap-batch-etl-dev-pipeline",
+    "eventbridge_rule": "usda-pfs-escoap-batch-etl-dev-trigger",
+    "dlq_queue": "usda-pfs-escoap-batch-etl-dev-failed-dlq",
+    "checkpoint_table": "usda-pfs-escoap-batch-etl-dev-checkpoints",
+    "log_group": "/aws/vendedlogs/states/usda-pfs-escoap-batch-etl-dev-logs",
+    "lambdas": {
+      "generator": "usda-pfs-escoap-etl-dev-mock-generator",
+      "splitter": "usda-pfs-escoap-etl-dev-splitter",
+      "processor": "usda-pfs-escoap-etl-dev-processor",
+      "combiner": "usda-pfs-escoap-etl-dev-combiner"
+    }
+  }
+}
+

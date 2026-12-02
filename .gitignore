@@ -1,0 +1,4 @@
+.DS_Store
+/src/lambdas/__pycache__
+/src/build
+/src/tests/__pycache__
